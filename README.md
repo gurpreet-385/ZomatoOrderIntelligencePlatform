@@ -79,3 +79,73 @@ Environment setup and dependency verification have been completed.
 Parts A to E have not yet been implemented. Dataset documentation, reproduction commands, model evaluation results and API instructions will be added as the corresponding tasks are completed.
 
 Docker is not currently installed in the development environment. Local language model and embedding model execution have not yet been verified.
+
+## Dataset and data dictionary
+
+The datasets are synthetic and generated using the assignment-supplied `data/generate_data.py` with random seed 2026.
+
+### orders.csv
+
+| Column | Raw dtype | Intended clean type | Description |
+|---|---|---|---|
+| order_id | int64 | Integer | Order identifier |
+| customer_id | int64 | Integer | Customer identifier |
+| restaurant_id | int64 | Integer | Restaurant identifier |
+| order_ts | str | Datetime | Order timestamp |
+| city | str | String | City associated with the order |
+| items | int64 | Integer | Number of ordered items |
+| order_value_inr | str | Float | Order value in Indian rupees |
+| distance_km | float64 | Float | Delivery distance in kilometres |
+| prep_time_min | float64 | Float | Preparation time in minutes |
+| rider_load | float64 | Numeric | Rider workload |
+| weather | str | Categorical | Weather conditions |
+| payment_mode | str | Categorical | Payment method |
+| promo_used | int64 | Binary | Promotion usage indicator |
+| delivery_time_min | float64 | Float | Delivery duration and regression target |
+| cancelled | int64 | Binary | Cancellation indicator and classification target |
+| refund_issued | int64 | Binary | Post-outcome refund indicator and potential leakage variable |
+
+### Other generated datasets
+
+| File | Records | Columns or purpose |
+|---|---:|---|
+| restaurants.csv | 240 | restaurant_id, cuisine, rating, avg_prep_min, price_tier |
+| customers.csv | 1800 | customer_id, city, monthly_orders, avg_order_value_inr, promo_share, late_night_share |
+| anomaly_truth.csv | 120 | order_id; ground truth for anomaly evaluation |
+| interactions.csv | 19694 | user_id, restaurant_id, rating |
+| tickets.csv | 600 | ticket_id, text, category |
+| help_center.json | 18 | Synthetic support knowledge base |
+| golden_set.json | 16 | Support assistant evaluation dataset |
+
+### Raw dataset verification
+
+| Metric | Actual result |
+|---|---:|
+| Order records | 12400 |
+| Order columns | 16 |
+| Unique order IDs | 12000 |
+| Exact duplicate rows | 400 |
+| Missing distance_km values | 493 |
+| Missing prep_time_min values | 376 |
+| Missing rider_load values | 376 |
+| Total raw missing cells | 1245 |
+
+The raw CSV was loaded using `keep_default_na=False` and `na_values=[""]`. Literal missing-value markers in string columns require separate standardisation.
+
+### Reproduce dataset generation
+
+From the repository root:
+
+```powershell
+python data/generate_data.py
+```
+
+Actual generation output:
+
+```text
+orders.csv rows: 12400 | unique order_id: 12000 | duplicates: 400
+cancel rate (clean): 0.0653 | restaurants 240 | customers 1800
+interactions: 19694 sparsity: 0.9179 | tickets 600 | docs 18 | golden 16
+```
+
+All eight generated datasets were independently read and their record counts verified. Data cleaning, splitting and imputation are performed separately.

@@ -93,3 +93,64 @@ FastAPI functional test: PASS
 - Local language model inference and vector database operations have not yet been tested.
 - Docker is not currently installed.
 - Assignment data generation and model training have not yet commenced.
+## Part A1 — Original dataset generation and verification
+
+### Generator integrity
+
+- File: data/generate_data.py
+- File size: 11825 bytes
+- Random seed: 2026
+- SHA256: d094a7e1dbb3fdfbb6a1e34adcb398271ea606f8ffb35316ddfc9845792058f2
+- Hash comparison: PASS
+
+### Generator execution
+
+Command:
+
+```powershell
+python data/generate_data.py
+```
+
+Actual output:
+
+```text
+orders.csv rows: 12400 | unique order_id: 12000 | duplicates: 400
+cancel rate (clean): 0.0653 | restaurants 240 | customers 1800
+interactions: 19694 sparsity: 0.9179 | tickets 600 | docs 18 | golden 16
+```
+
+### Independent dataset verification
+
+Actual output:
+
+```text
+orders.csv: 12400 records
+restaurants.csv: 240 records
+customers.csv: 1800 records
+anomaly_truth.csv: 120 records
+interactions.csv: 19694 records
+tickets.csv: 600 records
+help_center.json: 18 records
+golden_set.json: 16 records
+
+Order columns: 16
+Unique order IDs: 12000
+Exact duplicate rows: 400
+
+Dataset inventory verification: PASS
+```
+
+### Raw missing-value verification
+
+| Column | Missing values |
+|---|---:|
+| distance_km | 493 |
+| prep_time_min | 376 |
+| rider_load | 376 |
+| Total | 1245 |
+
+The remaining columns reported zero missing values under the specified CSV loading configuration.
+
+The generated record counts and raw missing-cell count match the assignment reference values.
+
+No cleaning, imputation or train-test splitting has been performed at this stage.
