@@ -224,3 +224,56 @@ The original generator SHA256 hash was rechecked and remained unchanged:
 d094a7e1dbb3fdfbb6a1e34adcb398271ea606f8ffb35316ddfc9845792058f2
 
 Merging, aggregation, exploratory analysis and hypothesis testing remain pending.
+## Part A Tasks 5-8 — Aggregation and statistical verification
+
+### Merge and aggregation
+
+- Input training rows: 9568
+- Merged rows: 9568
+- Merged columns: 27
+- Unmatched restaurants: 0
+- Unmatched customers: 0
+- Merge assertions: PASS
+- NumPy/pandas maximum late percentage difference: 3.552713678801e-15
+- NumPy/pandas maximum mean ETA difference: 1.421085471520e-14
+- NumPy and pandas agreement: PASS
+
+### Exploratory analysis
+
+| Feature | Original skewness | Log skewness |
+|---|---:|---:|
+| delivery_time_min | 0.717260 | -0.089204 |
+| order_value_inr | 10.577801 | 0.667194 |
+
+Top three evaluated predictor correlations:
+
+| Feature | Pearson correlation |
+|---|---:|
+| distance_km | 0.782005 |
+| prep_time_min | 0.370282 |
+| rider_load | 0.191450 |
+
+### Hypothesis tests
+
+Significance level: 0.05.
+
+| Test | Statistic | p-value | Decision |
+|---|---:|---:|---|
+| Shapiro-Wilk clear | 0.965823 | 2.174667e-09 | Reject normality |
+| Shapiro-Wilk rain | 0.982344 | 9.231738e-06 | Reject normality |
+| Mann-Whitney U | 5216525.0 | 3.269917044535404e-65 | Reject H0 |
+| Kruskal-Wallis | 2.9935915756694977 | 0.5588984070362503 | Fail to reject H0 |
+| Chi-square | 182.22491195400076 | 2.9172325184655284e-39 | Reject H0 |
+
+### Confidence interval
+
+- Sample size: 9568
+- Mean: 53.916607 minutes
+- Sample standard deviation: 14.557477
+- Standard error: 0.148825
+- Lower 95 percent bound: 53.624911
+- Upper 95 percent bound: 54.208304
+
+Both aggregation and statistical scripts executed successfully. All results were obtained from actual local execution.
+
+The held-out test dataset was not used for these exploratory calculations or hypothesis tests.

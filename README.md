@@ -181,3 +181,34 @@ Generated preprocessing files:
 All four datasets contain the derived binary column `is_value_outlier`. The flag is calculated using IQR fences learned exclusively from training data.
 
 The original generated datasets remain unchanged.
+
+### Reproduce the complete Part A audit
+
+Run these scripts in order from the repository root with the virtual environment activated:
+
+```powershell
+$env:PYTHONPATH = "."
+python scripts/partA_clean_and_audit.py
+python scripts/partA_aggregation.py
+python scripts/partA_statistics.py
+```
+
+The scripts collectively regenerate `reports/partA_data_audit.md`.
+
+Verified execution results:
+
+- Cleaned orders: 11960.
+- Training orders: 9568.
+- Test orders: 2392.
+- Missing cells after imputation: 0 in both datasets.
+- Merged training orders: 9568.
+- Unmatched restaurant and customer records: 0.
+- Maximum NumPy/pandas late percentage difference: 3.552713678801e-15.
+- Maximum NumPy/pandas mean delivery-time difference: 1.421085471520e-14.
+- Mann-Whitney U p-value: 3.269917044535404e-65.
+- Kruskal-Wallis p-value: 0.5588984070362503.
+- Chi-square p-value: 2.9172325184655284e-39.
+- Mean training delivery time: 53.916607 minutes.
+- 95 percent confidence interval: [53.624911, 54.208304] minutes.
+
+All exploratory and hypothesis-test statistics use training data only. Historical data-quality counts describe defects in the unique raw orders.
