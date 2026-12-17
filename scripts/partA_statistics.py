@@ -615,11 +615,10 @@ def main():
         "",
     ).rstrip()
 
-   REPORT_PATH.write_text(
-    (existing + "\n\n" + "\n".join(lines)).rstrip() + "\n",
-    encoding="utf-8",
-)
-
+    REPORT_PATH.write_text(
+       (existing + "\n\n" + "\n".join(lines)).rstrip() + "\n",
+       encoding="utf-8",
+   )
     print("\nReport updated:", REPORT_PATH)
     print("Part A Tasks 7-8 completed successfully.")
 
