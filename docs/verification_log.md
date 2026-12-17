@@ -154,3 +154,73 @@ The remaining columns reported zero missing values under the specified CSV loadi
 The generated record counts and raw missing-cell count match the assignment reference values.
 
 No cleaning, imputation or train-test splitting has been performed at this stage.
+
+## Part A Tasks 2-4 — Cleaning and preprocessing verification
+
+Execution commands:
+
+```powershell
+$env:PYTHONPATH = "."
+python -m py_compile src/cleaning.py scripts/partA_clean_and_audit.py
+python scripts/partA_clean_and_audit.py
+```
+
+### Actual cleaning results
+
+| Step | Rows | Missing cells |
+|---|---:|---:|
+| Raw data | 12400 | 1245 |
+| Remove exact duplicates | 12000 | 1200 |
+| Standardise strings | 12000 | 1440 |
+| Correct data types | 12000 | 1440 |
+| Remove impossible values | 11960 | 1437 |
+
+All implemented post-cleaning assertions passed.
+
+### Stratified split
+
+- Random seed: 42
+- Stratification column: cancelled
+- Training rows: 9568
+- Test rows: 2392
+- Order ID overlap: 0
+- Training cancellation rate: 0.06542642140468227
+- Test cancellation rate: 0.06563545150501672
+
+### Training-only IQR statistics
+
+- Q1: 404.0
+- Q3: 1066.0
+- IQR: 662.0
+- Lower fence: -589.0
+- Upper fence: 2059.0
+- Training outliers: 124
+- Test outliers: 30
+
+All flagged records were retained.
+
+### Training-only imputation statistics
+
+- distance_km median: 3.56
+- prep_time_min median: 18.2
+- rider_load median: 2.0
+- weather mode: clear
+
+### Independent saved dataset verification
+
+Actual output:
+
+```text
+train | rows: 9568 | columns: 17 | missing: 1148 | outliers: 124
+test | rows: 2392 | columns: 17 | missing: 289 | outliers: 30
+train_imputed | rows: 9568 | columns: 17 | missing: 0 | outliers: 124
+test_imputed | rows: 2392 | columns: 17 | missing: 0 | outliers: 30
+
+Saved dataset verification: PASS
+```
+
+The original generator SHA256 hash was rechecked and remained unchanged:
+
+d094a7e1dbb3fdfbb6a1e34adcb398271ea606f8ffb35316ddfc9845792058f2
+
+Merging, aggregation, exploratory analysis and hypothesis testing remain pending.

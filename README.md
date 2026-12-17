@@ -149,3 +149,35 @@ interactions: 19694 sparsity: 0.9179 | tickets 600 | docs 18 | golden 16
 ```
 
 All eight generated datasets were independently read and their record counts verified. Data cleaning, splitting and imputation are performed separately.
+
+### Reproduce Part A cleaning and preprocessing
+
+From the repository root with the Python virtual environment activated:
+
+```powershell
+$env:PYTHONPATH = "."
+python scripts/partA_clean_and_audit.py
+```
+
+Verified results:
+
+- Cleaned orders: 11960
+- Training orders: 9568
+- Test orders: 2392
+- Train-test order ID overlap: 0
+- Total flagged order-value outliers: 154
+- Missing cells after imputation: 0 in both datasets
+
+Generated preprocessing files:
+
+| File | Purpose |
+|---|---|
+| data/train.csv | Non-imputed training dataset for Part B pipelines |
+| data/test.csv | Non-imputed held-out test dataset |
+| data/train_imputed.csv | Training dataset imputed using training-only statistics |
+| data/test_imputed.csv | Test dataset imputed using training-only statistics |
+| reports/partA_data_audit.md | Reproducible data cleaning and preprocessing audit |
+
+All four datasets contain the derived binary column `is_value_outlier`. The flag is calculated using IQR fences learned exclusively from training data.
+
+The original generated datasets remain unchanged.
