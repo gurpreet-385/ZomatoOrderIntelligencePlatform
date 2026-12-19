@@ -72,14 +72,6 @@ The existing development environment returned `No broken requirements found` dur
 
 The virtual environment, prediction logs and Chroma store are excluded from version control.
 
-## Current implementation status
-
-Environment setup and dependency verification have been completed.
-
-Parts A to E have not yet been implemented. Dataset documentation, reproduction commands, model evaluation results and API instructions will be added as the corresponding tasks are completed.
-
-Docker is not currently installed in the development environment. Local language model and embedding model execution have not yet been verified.
-
 ## Dataset and data dictionary
 
 The datasets are synthetic and generated using the assignment-supplied `data/generate_data.py` with random seed 2026.
@@ -212,3 +204,32 @@ Verified execution results:
 - 95 percent confidence interval: [53.624911, 54.208304] minutes.
 
 All exploratory and hypothesis-test statistics use training data only. Historical data-quality counts describe defects in the unique raw orders.
+## Reproduce the full project
+
+Use the environment above from the repository root. If PowerShell blocks activation, set `$env:Path = "$PWD\.venv\Scripts;$env:Path"` for this shell. Keep `$env:PYTHONPATH = "."`. Use only trusted model files. The training commands overwrite local reports and models.
+
+```powershell
+python data/generate_data.py                 # 12400 orders, 400 duplicate rows
+python scripts/partA_clean_and_audit.py      # 11960 cleaned rows
+python scripts/partA_aggregation.py          # matched joins, NumPy differences below 1e-6
+python scripts/partA_statistics.py           # training mean 53.916607 minutes
+python scripts/partB_eta.py                  # Lasso test RMSE 5.577920
+python scripts/partB_cancel.py               # weighted XGBoost AP 0.348836, threshold 0.57
+python scripts/partB_neural.py               # 4737 parameters, best epoch 6
+python scripts/partC_customer_intelligence.py # K=3, item RMSE 1.005450
+python scripts/partD_download.py             # two cached snapshot paths
+python scripts/partD_build_index.py          # 18 policies, three RF matches
+python scripts/partD_search.py               # Cross MRR 0.861979, threshold 0.25
+python scripts/partD_evaluate.py             # both triage accuracies 1.0, judge accuracy 4.375/5
+python scripts/partE_audit.py                # city selection ratio 0.784314
+python scripts/partE_verify.py               # API parity, gates (including expected exit 1), 200 requests, health 200
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+For serving with the committed models, run the download and index commands then start Uvicorn. Inspect /docs for schemas and /info for model inputs. Verification needs port 8000 free. It runs tests/api_checks.py, mlops/pipeline_gates.py with and without --fail, and scripts/partE_load.py. Captured stdout is in logs/verification.txt.
+
+### Free resources and limitations
+
+The CPU stack uses normalised sentence-transformers/all-MiniLM-L6-v2, cosine Chroma and cross-encoder/ms-marco-MiniLM-L-6-v2. Weights are cached outside Git. Qwen2.5-0.5B-Instruct weights were unavailable during evaluation. The direct download timed out after 180 seconds with 145143761 of 988097824 bytes. The permitted deterministic stub uses ticket keywords, security heuristics, verbatim policy text and lexical scoring. Template accuracy cannot establish performance on real tickets. Docker was unavailable. Without the ignored index the container refuses policy queries.
+
+Review the serving draft in docs/serving_draft.md before submission. Human grading uses a JSON list of eight integers from 1 to 5 for the first eight answers in report order in docs/human.json. Rerun partD_evaluate.py after grading.

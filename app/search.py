@@ -23,8 +23,8 @@ class Search:
         self.docs={d["doc_id"]:d["text"] for d in json.loads(Path("data/help_center.json").read_text())}
         self.ids=list(self.docs)
         self.text=[f"{k}: {v}" for k,v in self.docs.items()]
-        self.encoder=SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2",local_files_only=True)
-        self.cross=CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2",local_files_only=True)
+        self.encoder=SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2",revision="1110a243fdf4706b3f48f1d95db1a4f5529b4d41",local_files_only=True)
+        self.cross=CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2",revision="233902d25c440f23af6f7d6e94d2946bac0bee0a",local_files_only=True)
         self.bm=BM25Okapi(list(map(tokens,self.text)))
         client=chromadb.PersistentClient(path="chroma_store")
         self.db=client.get_or_create_collection("policy",configuration={"hnsw":{"space":"cosine"}},embedding_function=None)
