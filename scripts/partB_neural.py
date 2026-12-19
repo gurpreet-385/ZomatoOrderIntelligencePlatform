@@ -689,9 +689,7 @@ def main():
         "",
         "### Serving recommendation",
         "",
-        "Pending author interpretation of the measured comparison.",
-        "Discuss predictive accuracy, interpretability and operating cost",
-        "in no more than 150 words.",
+        Path("docs/serving_draft.md").read_text(encoding="utf8").strip(),
         "",
     ]
 
