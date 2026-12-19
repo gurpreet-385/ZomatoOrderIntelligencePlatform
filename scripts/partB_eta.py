@@ -1,4 +1,4 @@
-﻿"""Part B Stage 1: ETA regression and model selection."""
+"""Part B Stage 1: ETA regression and model selection."""
 
 import hashlib
 import json
