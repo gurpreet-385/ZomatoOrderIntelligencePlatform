@@ -6,8 +6,8 @@ Test RMSE 5.57791982612369 minutes. Missing distances reduce reliability. See Pa
 
 | City | RMSE |
 | --- | --- |
-| Bengaluru | 5.284541884407602 |
-| Delhi | 5.479022584991462 |
-| Hyderabad | 5.424735411353115 |
-| Mumbai | 5.426297110817596 |
-| Pune | 6.246069768920772 |
+| Bengaluru | 5.28454188 |
+| Delhi | 5.47902258 |
+| Hyderabad | 5.42473541 |
+| Mumbai | 5.42629711 |
+| Pune | 6.24606977 |

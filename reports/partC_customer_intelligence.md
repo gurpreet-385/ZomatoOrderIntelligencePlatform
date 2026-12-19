@@ -2,41 +2,41 @@
 
 | K | WCSS | Dunn |
 | --- | --- | --- |
-| 2 | 3587.0425190188816 | 0.17404772442085426 |
-| 3 | 900.6426465781278 | 0.33418249306122866 |
-| 4 | 811.7905020877683 | 0.010842120421730527 |
-| 5 | 741.7513260590501 | 0.013769650270552554 |
-| 6 | 702.148664420634 | 0.0281654021253387 |
-| 7 | 667.213075687313 | 0.0281654021253387 |
+| 2 | 3587.04252 | 0.174047724 |
+| 3 | 900.642647 | 0.334182493 |
+| 4 | 811.790502 | 0.0108421204 |
+| 5 | 741.751326 | 0.0137696503 |
+| 6 | 702.148664 | 0.0281654021 |
+| 7 | 667.213076 | 0.0281654021 |
 
 K=3 captures the elbow before gains flatten and keeps better worst-case separation than further splits.
 
 | Segment | Action | Size | Orders/month | INR | Promo | Night | PC1 | PC2 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Night spenders | Extend premium kitchen hours | 338 | 5.076 | 647.2679 | 0.1501 | 0.4016 | 1.4339598661510828 | 2.2304627507346106 |
-| Occasional small baskets | Offer small meal bundles | 842 | 3.063 | 280.6185 | 0.1008 | 0.0545 | -1.510578060600943 | 0.039807225487977056 |
-| Frequent deal seekers | Trial a weekly coupon cap | 620 | 9.0079 | 421.3138 | 0.4508 | 0.0974 | 1.2697230520434315 | -1.2700227316277013 |
+| Night spenders | Extend premium kitchen hours | 338 | 5.076 | 647.2679 | 0.1501 | 0.4016 | 1.43395987 | 2.23046275 |
+| Occasional small baskets | Offer small meal bundles | 842 | 3.063 | 280.6185 | 0.1008 | 0.0545 | -1.51057806 | 0.0398072255 |
+| Frequent deal seekers | Trial a weekly coupon cap | 620 | 9.0079 | 421.3138 | 0.4508 | 0.0974 | 1.26972305 | -1.27002273 |
 
 | Component | Variance |
 | --- | --- |
-| 1 | 0.534105293221832 |
-| 2 | 0.4045734959036641 |
-| 3 | 0.0336991432253978 |
-| 4 | 0.02762206764910606 |
+| 1 | 0.534105293 |
+| 2 | 0.404573496 |
+| 3 | 0.0336991432 |
+| 4 | 0.0276220676 |
 
 95% needs 3 components. PCA preserves linear variance. Two axes can hide within-group differences in promotion use.
 
 | Method | Flags | TP | Precision | Recall | F1 |
 | --- | --- | --- | --- | --- | --- |
-| Z | 120 | 120 | 1.0 | 1.0 | 1.0 |
-| IQR | 156 | 120 | 0.7692307692307693 | 1.0 | 0.8695652173913043 |
+| Z | 120 | 120 | 1 | 1 | 1 |
+| IQR | 156 | 120 | 0.769230769 | 1 | 0.869565217 |
 | Isolation forest .01 | 120 | 117 | 0.975 | 0.975 | 0.975 |
 
 | Contamination | Flags | TP | Precision | Recall | F1 |
 | --- | --- | --- | --- | --- | --- |
-| 0.005 | 60 | 60 | 1.0 | 0.5 | 0.6666666666666666 |
+| 0.005 | 60 | 60 | 1 | 0.5 | 0.666666667 |
 | 0.01 | 120 | 117 | 0.975 | 0.975 | 0.975 |
-| 0.02 | 240 | 120 | 0.5 | 1.0 | 0.6666666666666666 |
+| 0.02 | 240 | 120 | 0.5 | 1 | 0.666666667 |
 
 Use Z for review on this panel given its F1 and simple cutoff. Part A training basket skew is 10.5778. Despite strong skew the injected values stand apart. More extremes could inflate the mean and standard deviation enough to mask anomalies.
 
@@ -54,8 +54,8 @@ Sparsity 0.917942. Item RMSE 1.005450 beats global 1.175105. Even with few obser
 | 2 | 10 | 4.698831 |
 | 2 | 8 | 4.680101 |
 | 2 | 59 | 4.644614 |
-| 3 | 1 | 4.0 |
-| 3 | 11 | 4.0 |
-| 3 | 12 | 4.0 |
-| 3 | 13 | 4.0 |
-| 3 | 14 | 4.0 |
+| 3 | 1 | 4 |
+| 3 | 11 | 4 |
+| 3 | 12 | 4 |
+| 3 | 13 | 4 |
+| 3 | 14 | 4 |

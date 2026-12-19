@@ -277,3 +277,88 @@ Significance level: 0.05.
 Both aggregation and statistical scripts executed successfully. All results were obtained from actual local execution.
 
 The held-out test dataset was not used for these exploratory calculations or hypothesis tests.
+## Model and customer checks
+
+Local SHA-256 checks matched the handover for the generator, training CSV, both classical models and neural checkpoint. The release run below independently recomputes the held-out classical metrics. Part C returned K=3 (Dunn 0.334182), 120 Z-score true positives from 120 flags and item RMSE 1.005450 versus 1.175105.
+
+## Local serving verification
+
+Docker was unavailable so the image build and container run could not be executed. The health check below used local Uvicorn. The image lacks the ignored index and therefore returns the support refusal.
+
+The configurable 5% minority floor allows naturally rare cancellations while detecting severe label loss. The negative test sets promo_used constant in memory. ETA confidence is the training share within ten minutes for the distance band, an optimistic descriptive estimate. Cancellation confidence is the larger class score, uncalibrated.
+
+|Requests|P50 ms|P95 ms|P99 ms|
+|---|---|---|---|
+|200|8.4202|9.1006|9.7001|
+
+P99 exposes delays for the slowest customers that an average can conceal. Measurements cover application handling through response creation.
+
+```text
+python tests/api_checks.py
+0 offline differences 0.0 0.0
+1 offline differences 0.0 0.0
+2 offline differences 0.0 0.0
+3 offline differences 0.0 0.0
+4 offline differences 0.0 0.0
+All endpoints 200, invalid items 422, injection refused
+exit 0
+python mlops/pipeline_gates.py
+baseline RMSE, ETA RMSE, AP 14.749624085190185 5.57791982612369 0.34883641694766165
+data PASS
+model PASS
+output PASS
+exit 0
+python mlops/pipeline_gates.py --fail
+baseline RMSE, ETA RMSE, AP 14.749624085190185 5.57791982612369 0.34883641694766165
+data FAIL constant feature in 31-column matrix constant feature in 37-column matrix
+model PASS
+output PASS
+exit 1
+python scripts/partE_load.py
+Counters, flagged share, P50 P95 P99 ms {'predictions': 200, 'errors': 0} 0.26 [8.42015003 9.10061001 9.70010705]
+{"timestamp": "2026-12-19T12:19:11.309686+00:00", "endpoint": "/predict/cancel-risk", "model_version": "Weighted XGBoost v1", "prediction": 0.3373265266418457, "confidence": 0.6626734733581543, "latency_ms": 9.00970003567636}
+{"timestamp": "2026-12-19T12:19:11.321669+00:00", "endpoint": "/predict/eta", "model_version": "Lasso v1", "prediction": 53.25652118525492, "confidence": 0.9522439585730725, "latency_ms": 8.437099982984364}
+{"timestamp": "2026-12-19T12:19:11.331666+00:00", "endpoint": "/predict/cancel-risk", "model_version": "Weighted XGBoost v1", "prediction": 0.516027569770813, "confidence": 0.516027569770813, "latency_ms": 8.158099954016507}
+{"timestamp": "2026-12-19T12:19:11.341702+00:00", "endpoint": "/predict/eta", "model_version": "Lasso v1", "prediction": 39.411640578653305, "confidence": 0.9726688102893891, "latency_ms": 8.549700025469065}
+{"timestamp": "2026-12-19T12:19:11.351965+00:00", "endpoint": "/predict/cancel-risk", "model_version": "Weighted XGBoost v1", "prediction": 0.05643891915678978, "confidence": 0.9435610808432102, "latency_ms": 8.483200101181865}
+{"timestamp": "2026-12-19T12:19:11.361661+00:00", "endpoint": "/predict/eta", "model_version": "Lasso v1", "prediction": 62.35806832666876, "confidence": 0.9522439585730725, "latency_ms": 8.186399936676025}
+{"timestamp": "2026-12-19T12:19:11.373229+00:00", "endpoint": "/predict/cancel-risk", "model_version": "Weighted XGBoost v1", "prediction": 0.12996825575828552, "confidence": 0.8700317442417145, "latency_ms": 8.728999993763864}
+{"timestamp": "2026-12-19T12:19:11.382922+00:00", "endpoint": "/predict/eta", "model_version": "Lasso v1", "prediction": 61.18061902247129, "confidence": 0.9522439585730725, "latency_ms": 7.702199975028634}
+{"timestamp": "2026-12-19T12:19:11.392434+00:00", "endpoint": "/predict/cancel-risk", "model_version": "Weighted XGBoost v1", "prediction": 0.7163556218147278, "confidence": 0.7163556218147278, "latency_ms": 8.954599965363741}
+{"timestamp": "2026-12-19T12:19:11.402831+00:00", "endpoint": "/predict/eta", "model_version": "Lasso v1", "prediction": 78.78222713171878, "confidence": 0.9300202839756593, "latency_ms": 8.415000047534704}
+{"timestamp": "2026-12-19T12:19:11.414168+00:00", "endpoint": "/predict/cancel-risk", "model_version": "Weighted XGBoost v1", "prediction": 0.27296367287635803, "confidence": 0.727036327123642, "latency_ms": 8.29539995174855}
+{"timestamp": "2026-12-19T12:19:11.423230+00:00", "endpoint": "/predict/eta", "model_version": "Lasso v1", "prediction": 53.405613258046465, "confidence": 0.9522439585730725, "latency_ms": 8.456299896351993}
+{"timestamp": "2026-12-19T12:19:11.434512+00:00", "endpoint": "/predict/cancel-risk", "model_version": "Weighted XGBoost v1", "prediction": 0.12015921622514725, "confidence": 0.8798407837748528, "latency_ms": 8.192699984647334}
+{"timestamp": "2026-12-19T12:19:11.442266+00:00", "endpoint": "/predict/eta", "model_version": "Lasso v1", "prediction": 56.9661981839978, "confidence": 0.9726688102893891, "latency_ms": 8.304200018756092}
+{"timestamp": "2026-12-19T12:19:11.454314+00:00", "endpoint": "/predict/cancel-risk", "model_version": "Weighted XGBoost v1", "prediction": 0.2987217903137207, "confidence": 0.7012782096862793, "latency_ms": 8.935500052757561}
+{"timestamp": "2026-12-19T12:19:11.465150+00:00", "endpoint": "/predict/eta", "model_version": "Lasso v1", "prediction": 57.76772642823436, "confidence": 0.9522439585730725, "latency_ms": 8.103300002403557}
+{"timestamp": "2026-12-19T12:19:11.477246+00:00", "endpoint": "/predict/cancel-risk", "model_version": "Weighted XGBoost v1", "prediction": 0.5103181004524231, "confidence": 0.5103181004524231, "latency_ms": 9.255100041627884}
+{"timestamp": "2026-12-19T12:19:11.486234+00:00", "endpoint": "/predict/eta", "model_version": "Lasso v1", "prediction": 38.9146885726461, "confidence": 0.9726688102893891, "latency_ms": 8.393900003284216}
+{"timestamp": "2026-12-19T12:19:11.498138+00:00", "endpoint": "/predict/cancel-risk", "model_version": "Weighted XGBoost v1", "prediction": 0.1031915694475174, "confidence": 0.8968084305524826, "latency_ms": 8.362699998542666}
+{"timestamp": "2026-12-19T12:19:11.508393+00:00", "endpoint": "/predict/eta", "model_version": "Lasso v1", "prediction": 82.9721277814291, "confidence": 0.9300202839756593, "latency_ms": 8.477099938318133}
+exit 0
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+GET /health
+200 {"status":"ok"}
+```
+
+## Clean local clone at 35a45f7
+
+Reused the Windows virtual environment and downloaded retrieval weights. The first ETA run failed with PermissionError WinError 5 while creating a multiprocessing pipe in the sandbox. The permitted retry outside it succeeded. Only last-digit floating point variation in Part C differed after running all scripts. Subsequent report formatting uses nine significant digits. Retrieval revision pins and additional guard assertions were checked separately in the working tree.
+
+```text
+data/generate_data.py exit 0
+scripts/partA_clean_and_audit.py exit 0
+scripts/partA_aggregation.py exit 0
+scripts/partA_statistics.py exit 0
+scripts/partB_eta.py exit 1
+scripts/partB_eta.py exit 0
+scripts/partB_cancel.py exit 0
+scripts/partB_neural.py exit 0
+scripts/partC_customer_intelligence.py exit 0
+scripts/partD_build_index.py exit 0
+scripts/partD_search.py exit 0
+scripts/partD_evaluate.py exit 0
+scripts/partE_audit.py exit 0
+scripts/partE_verify.py exit 0
+```

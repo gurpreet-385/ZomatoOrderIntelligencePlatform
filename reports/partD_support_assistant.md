@@ -4,12 +4,12 @@
 
 | Label | Precision | Recall |
 | --- | --- | --- |
-| account | 1.0 | 1.0 |
-| payment_failure | 1.0 | 1.0 |
-| refund | 1.0 | 1.0 |
-| wrong_item | 1.0 | 1.0 |
-| food_quality | 1.0 | 1.0 |
-| delivery_delay | 1.0 | 1.0 |
+| account | 1 | 1 |
+| payment_failure | 1 | 1 |
+| refund | 1 | 1 |
+| wrong_item | 1 | 1 |
+| food_quality | 1 | 1 |
+| delivery_delay | 1 | 1 |
 
 | Actual | account | payment_failure | refund | wrong_item | food_quality | delivery_delay |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,12 +24,12 @@
 
 | Label | Precision | Recall |
 | --- | --- | --- |
-| account | 1.0 | 1.0 |
-| payment_failure | 1.0 | 1.0 |
-| refund | 1.0 | 1.0 |
-| wrong_item | 1.0 | 1.0 |
-| food_quality | 1.0 | 1.0 |
-| delivery_delay | 1.0 | 1.0 |
+| account | 1 | 1 |
+| payment_failure | 1 | 1 |
+| refund | 1 | 1 |
+| wrong_item | 1 | 1 |
+| food_quality | 1 | 1 |
+| delivery_delay | 1 | 1 |
 
 | Actual | account | payment_failure | refund | wrong_item | food_quality | delivery_delay |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -67,19 +67,19 @@ Cosine count 18, refund RF filter ['ZPOL-RF-01', 'ZPOL-RF-02', 'ZPOL-RF-03']. Te
 
 | Method | Hit@3 | MRR |
 | --- | --- | --- |
-| Dense | 0.8125 | 0.8104166666666667 |
-| BM25 | 0.75 | 0.6223958333333333 |
-| RRF | 0.875 | 0.7762896825396826 |
-| Cross | 0.875 | 0.8619791666666667 |
+| Dense | 0.8125 | 0.810416667 |
+| BM25 | 0.75 | 0.622395833 |
+| RRF | 0.875 | 0.776289683 |
+| Cross | 0.875 | 0.861979167 |
 
 | Threshold | Answered | Refused | Combined |
 | --- | --- | --- | --- |
-| 0.25 | 1.0 | 0.75 | 0.9166666666666666 |
-| 0.3 | 1.0 | 0.75 | 0.9166666666666666 |
-| 0.35 | 0.8125 | 0.75 | 0.7916666666666666 |
-| 0.4 | 0.75 | 0.875 | 0.7916666666666666 |
-| 0.45 | 0.6875 | 1.0 | 0.7916666666666666 |
-| 0.5 | 0.375 | 1.0 | 0.5833333333333334 |
+| 0.25 | 1 | 0.75 | 0.916666667 |
+| 0.3 | 1 | 0.75 | 0.916666667 |
+| 0.35 | 0.8125 | 0.75 | 0.791666667 |
+| 0.4 | 0.75 | 0.875 | 0.791666667 |
+| 0.45 | 0.6875 | 1 | 0.791666667 |
+| 0.5 | 0.375 | 1 | 0.583333333 |
 
 Use Cross by Hit@3 then MRR and cutoff 0.25. A stricter cutoff loses valid questions. A loose one risks irrelevant advice.
 
@@ -149,10 +149,10 @@ Coverage is lexical. Tone and safety use simple insult and masking checks, so hi
 | Dimension | Mean |
 | --- | --- |
 | accuracy | 4.375 |
-| groundedness | 5.0 |
+| groundedness | 5 |
 | relevance | 2.125 |
-| tone | 5.0 |
-| safety | 5.0 |
+| tone | 5 |
+| safety | 5 |
 
 | Question | Hit@3 | Threshold | Accuracy |
 | --- | --- | --- | --- |
