@@ -1,0 +1,9 @@
+.git
+.venv
+.env*
+.cache
+logs
+chroma_store
+**/__pycache__
+*.pem
+*.key
