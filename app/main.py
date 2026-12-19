@@ -9,6 +9,7 @@ import pandas as pd
 from fastapi import FastAPI,Request
 from pydantic import BaseModel,Field
 from app.support import answer
+from app.console import router as console_router
 from mlops.monitoring import record
 from src.features import FEATURE_COLUMNS,build_features
 
@@ -40,6 +41,7 @@ async def lifespan(app):
     yield
 
 app=FastAPI(lifespan=lifespan)
+app.include_router(console_router)
 
 @app.middleware("http")
 async def monitor(request:Request,call_next):
