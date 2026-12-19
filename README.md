@@ -39,6 +39,18 @@ Exact package versions are recorded in `requirements.txt`. The Windows dependenc
 
 ## Environment setup
 
+### Linux / macOS (Bash)
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip check
+export PYTHONPATH="."
+```
+
+### Windows (PowerShell)
+
 Run the following commands from the repository root using Windows PowerShell:
 
 ```powershell
@@ -206,21 +218,65 @@ Verified execution results:
 All exploratory and hypothesis-test statistics use training data only. Historical data-quality counts describe defects in the unique raw orders.
 ## Reproduce the full project
 
-Use the environment above from the repository root. If PowerShell blocks activation, set `$env:Path = "$PWD\.venv\Scripts;$env:Path"` for this shell. Keep `$env:PYTHONPATH = "."`. Use only trusted model files. The training commands overwrite local reports and models.
+Use the environment above from the repository root. Commands can be run with standard `PYTHONPATH=. python scripts/<name>.py` (Linux/macOS) or with `$env:PYTHONPATH = "."` (Windows PowerShell). Use only trusted model files. The training commands overwrite local reports and models.
 
-```powershell
+### Linux / macOS (Bash)
+
+```bash
+export PYTHONPATH="."
+
+# Part A — Data Foundation
 python data/generate_data.py                 # 12400 orders, 400 duplicate rows
 python scripts/partA_clean_and_audit.py      # 11960 cleaned rows
 python scripts/partA_aggregation.py          # matched joins, NumPy differences below 1e-6
 python scripts/partA_statistics.py           # training mean 53.916607 minutes
+
+# Part B — ETA Regression, Cancellation Risk & Neural Challenger
 python scripts/partB_eta.py                  # Lasso test RMSE 5.577920
 python scripts/partB_cancel.py               # weighted XGBoost AP 0.348836, threshold 0.57
 python scripts/partB_neural.py               # 4737 parameters, best epoch 6
+
+# Part C — Customer Intelligence & Recommender
 python scripts/partC_customer_intelligence.py # K=3, item RMSE 1.005450
-python scripts/partD_download.py             # two cached snapshot paths
+
+# Part D — Support Assistant, RAG & Evaluation
+python scripts/partD_download.py             # cache huggingface models
 python scripts/partD_build_index.py          # 18 policies, three RF matches
 python scripts/partD_search.py               # Cross MRR 0.861979, threshold 0.25
 python scripts/partD_evaluate.py             # both triage accuracies 1.0, judge accuracy 4.375/5
+
+# Part E — Serving, Verification, Responsible AI & Auditing
+python scripts/partE_audit.py                # city selection ratio 0.784314
+python scripts/partE_verify.py               # API parity, gates (including expected exit 1), 200 requests, health 200
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+### Windows (PowerShell)
+
+```powershell
+$env:PYTHONPATH = "."
+
+# Part A — Data Foundation
+python data/generate_data.py                 # 12400 orders, 400 duplicate rows
+python scripts/partA_clean_and_audit.py      # 11960 cleaned rows
+python scripts/partA_aggregation.py          # matched joins, NumPy differences below 1e-6
+python scripts/partA_statistics.py           # training mean 53.916607 minutes
+
+# Part B — ETA Regression, Cancellation Risk & Neural Challenger
+python scripts/partB_eta.py                  # Lasso test RMSE 5.577920
+python scripts/partB_cancel.py               # weighted XGBoost AP 0.348836, threshold 0.57
+python scripts/partB_neural.py               # 4737 parameters, best epoch 6
+
+# Part C — Customer Intelligence & Recommender
+python scripts/partC_customer_intelligence.py # K=3, item RMSE 1.005450
+
+# Part D — Support Assistant, RAG & Evaluation
+python scripts/partD_download.py             # cache huggingface models
+python scripts/partD_build_index.py          # 18 policies, three RF matches
+python scripts/partD_search.py               # Cross MRR 0.861979, threshold 0.25
+python scripts/partD_evaluate.py             # both triage accuracies 1.0, judge accuracy 4.375/5
+
+# Part E — Serving, Verification, Responsible AI & Auditing
 python scripts/partE_audit.py                # city selection ratio 0.784314
 python scripts/partE_verify.py               # API parity, gates (including expected exit 1), 200 requests, health 200
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000

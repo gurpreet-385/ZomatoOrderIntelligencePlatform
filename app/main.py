@@ -35,9 +35,17 @@ async def lifespan(app):
     for model in (app.state.eta,app.state.cancel):
         assert model[0].func is build_features
     app.state.threshold=json.loads(Path("models/cancel_threshold.json").read_text())["threshold"]
-    train=pd.read_csv("data/train.csv")
-    errors=abs(train.delivery_time_min-app.state.eta.predict(train))
-    app.state.coverage=(errors<=10).groupby(pd.cut(train.distance_km,[0,3,6,float("inf")],labels=False)).mean()
+    coverage_file=Path("models/coverage.json")
+    if coverage_file.exists():
+        app.state.coverage=json.loads(coverage_file.read_text())
+    else:
+        train=pd.read_csv("data/train.csv")
+        errors=abs(train.delivery_time_min-app.state.eta.predict(train))
+        app.state.coverage=(errors<=10).groupby(pd.cut(train.distance_km,[0,3,6,float("inf")],labels=False)).mean()
+        try:
+            coverage_file.write_text(json.dumps([float(x) for x in app.state.coverage]))
+        except Exception:
+            pass
     yield
 
 app=FastAPI(lifespan=lifespan)
