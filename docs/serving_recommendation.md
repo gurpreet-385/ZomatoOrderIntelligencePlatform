@@ -1,0 +1,3 @@
+I recommend serving weighted XGBoost at the 0.57 threshold for now. My priority is to catch more cancellations, and the neural network caught 102 of 157 compared with 100 for XGBoost. However, those two additional detections came with more false alarms. XGBoost achieved higher precision (21.4% versus 16.2%) and PR-AUC (0.349 versus 0.298), saving about INR 897 per 1,000 orders. Its verified SHAP explanations also help support staff understand why an order was flagged.
+
+Before deploying the neural network, I would optimise it to reduce false alarms while preserving recall and verify explanations for its predictions. I would also test whether combining both models improves recall at an acceptable cost.

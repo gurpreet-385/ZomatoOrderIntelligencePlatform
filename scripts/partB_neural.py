@@ -689,7 +689,7 @@ def main():
         "",
         "### Serving recommendation",
         "",
-        Path("docs/serving_draft.md").read_text(encoding="utf8").strip(),
+        Path("docs/serving_recommendation.md").read_text(encoding="utf8").strip(),
         "",
     ]
 
@@ -708,7 +708,7 @@ def main():
     print("Checkpoint bytes:", model_size)
     print("Report:", REPORT_PATH)
     print("Neural training and evaluation completed.")
-    print("Author serving recommendation remains pending.")
+    print("Serving recommendation included.")
 
 
 if __name__ == "__main__":

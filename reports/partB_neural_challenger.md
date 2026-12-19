@@ -116,6 +116,6 @@ Stage 2 reproduction assertion: PASS.
 
 ### Serving recommendation
 
-Draft for author review
+I recommend serving weighted XGBoost at the 0.57 threshold for now. My priority is to catch more cancellations, and the neural network caught 102 of 157 compared with 100 for XGBoost. However, those two additional detections came with more false alarms. XGBoost achieved higher precision (21.4% versus 16.2%) and PR-AUC (0.349 versus 0.298), saving about INR 897 per 1,000 orders. Its verified SHAP explanations also help support staff understand why an order was flagged.
 
-Serve weighted XGBoost at 0.57. It ranks cancellations more accurately (PR-AUC 0.349 versus 0.298) and flags fewer completed orders per true cancellation (precision 21.4% versus 16.2%). The MLP catches slightly more cancellations, with recall of 65.0% versus 63.7%. At the supplied error costs, that gain still leaves the MLP about INR 897 more expensive per 1,000 orders. The verified SHAP breakdowns also let support staff explain which inputs raised a flag.
+Before deploying the neural network, I would optimise it to reduce false alarms while preserving recall and verify explanations for its predictions. I would also test whether combining both models improves recall at an acceptable cost.

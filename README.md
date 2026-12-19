@@ -232,4 +232,4 @@ For serving with the committed models, run the download and index commands then 
 
 The CPU stack uses normalised sentence-transformers/all-MiniLM-L6-v2, cosine Chroma and cross-encoder/ms-marco-MiniLM-L-6-v2. Weights are cached outside Git. Qwen2.5-0.5B-Instruct weights were unavailable during evaluation. The direct download timed out after 180 seconds with 145143761 of 988097824 bytes. The permitted deterministic stub uses ticket keywords, security heuristics, verbatim policy text and lexical scoring. Template accuracy cannot establish performance on real tickets. Docker was unavailable. Without the ignored index the container refuses policy queries.
 
-Review the serving draft in docs/serving_draft.md before submission. Human grading uses a JSON list of eight integers from 1 to 5 for the first eight answers in report order in docs/human.json. Rerun partD_evaluate.py after grading.
+The neural report includes the deployment decision from docs/serving_recommendation.md. Human grading uses a JSON list of eight integers from 1 to 5 for the first eight answers in report order in docs/human.json. Rerun partD_evaluate.py after grading.
