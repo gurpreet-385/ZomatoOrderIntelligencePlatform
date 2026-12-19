@@ -192,4 +192,19 @@ Coverage is lexical. Tone and safety use simple insult and masking checks, so hi
 | 15 | On which weekday do partners receive payouts? | Restaurant partners are paid out every Tuesday for orders completed in the previous week. | Restaurant partners are paid out every Tuesday for orders completed in the previous week. |
 | 16 | Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away? | Gold members get free delivery on orders above INR 199 within 5 km of the restaurant. | Gold members get free delivery on orders above INR 199 within 5 km of the restaurant. |
 
-Human accuracy ratings pending.
+## Human and judge accuracy for questions 1-8
+
+The reviewer saw the answers, reference policies and assistant commentary before scoring each answer from 1 to 5.
+
+| Question | Human | Judge | Absolute-difference |
+| --- | --- | --- | --- |
+| 1 | 1 | 2 | 1 |
+| 2 | 2 | 5 | 3 |
+| 3 | 1 | 2 | 1 |
+| 4 | 5 | 5 | 0 |
+| 5 | 1 | 1 | 0 |
+| 6 | 5 | 5 | 0 |
+| 7 | 5 | 5 | 0 |
+| 8 | 5 | 5 | 0 |
+
+Mean absolute difference was 0.625 points. Scores were within one point for 7 of 8 answers (87.5%).

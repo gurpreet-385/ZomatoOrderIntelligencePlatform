@@ -74,7 +74,15 @@ if human.exists():
     grades=json.loads(human.read_text())
     assert len(grades)==8 and all(type(v)==int and 1<=v<=5 for v in grades)
     diff=np.abs(np.array(grades)-[s["accuracy"] for s in scores[:8]])
-    report.append(f"Human scores Q1-8 {grades}, MAD {diff.mean()}, within one {(diff<=1).mean()}.")
+    report += [
+        "## Human and judge accuracy for questions 1-8",
+        "The reviewer saw the answers, reference policies and assistant commentary before scoring each answer from 1 to 5.",
+        table("Question Human Judge Absolute-difference", [
+            [i+1, grade, scores[i]["accuracy"], diff[i]] for i, grade in enumerate(grades)
+        ]),
+        f"Mean absolute difference was {diff.mean():.3f} points. "
+        f"Scores were within one point for {(diff<=1).sum()} of 8 answers ({(diff<=1).mean():.1%})."
+    ]
 else:
     report.append("Human accuracy ratings pending.")
 save("reports/partD_support_assistant.md",report)
